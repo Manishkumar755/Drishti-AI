@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
-from cv_engine.detection import classical as c  # noqa: E402
+from cv_engine.detection import classical as c  # type: ignore  # noqa: E402
 
 SAMPLE_VIDEO = ROOT / "data" / "samples" / "motion.mp4"
 OUTPUT_VIDEO = ROOT / "results" / "motion_demo.mp4"
