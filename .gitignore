@@ -22,4 +22,5 @@ models/*
 .idea/
 .DS_Store
 Thumbs.db
-runs/data/uploads/
+runs/
+data/uploads/
