@@ -1,4 +1,5 @@
 """Drishti-AI HTTP API."""
+from fastapi import File, UploadFile
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -22,3 +23,11 @@ def zones_count() -> dict:
     if not VIDEO.exists():
         raise HTTPException(status_code=404, detail="sample clip not found")
     return analyze_zone(str(VIDEO), str(MODEL))
+
+@app.post("/zones/upload")
+async def zones_upload(file: UploadFile = File(...)) -> dict:
+    if not file.filename or not file.filename.lower().endswith((".mp4", ".avi", ".mov")):
+        raise HTTPException(status_code=400, detail="upload an mp4, avi, or mov video")
+    dest = ROOT / "data" / "uploads" / Path(file.filename).name
+    dest.write_bytes(await file.read())
+    return analyze_zone(str(dest), str(MODEL))
